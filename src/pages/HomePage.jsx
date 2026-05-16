@@ -85,33 +85,40 @@ export default function HomePage() {
         position: 'relative', overflow: 'hidden',
         background: 'var(--dark-2)',
         borderBottom: '1px solid var(--border)',
-        padding: '56px 24px 48px',
+        padding: '32px 24px',
         textAlign: 'center',
       }}>
         <div style={{
           position: 'absolute', inset: 0, opacity: 0.04,
           backgroundImage: 'radial-gradient(circle at 50% 50%, var(--amber) 0%, transparent 70%)',
         }} />
-        <div style={{
-          display: 'inline-block', background: 'var(--amber-pale)',
-          border: '1px solid rgba(200,150,74,0.3)',
-          borderRadius: '99px', padding: '4px 14px', marginBottom: '16px',
-        }}>
-          <span style={{ fontSize: '12px', color: 'var(--amber)', fontWeight: '500', letterSpacing: '0.5px' }}>
-            Your band. Your tour. Your schedule.
-          </span>
-        </div>
-        <h1 style={{
-          fontSize: 'clamp(32px, 6vw, 52px)', fontWeight: '700',
-          color: 'var(--text)', letterSpacing: '-0.5px', lineHeight: '1.1',
-          marginBottom: '14px',
-        }}>
-          Every detail,<br />
-          <span style={{ color: 'var(--amber)' }}>in one place.</span>
-        </h1>
-        <p style={{ fontSize: '16px', color: 'var(--text-2)', maxWidth: '420px', margin: '0 auto' }}>
-          Share flights, hotels, soundchecks, and show times with your whole team — no login needed.
-        </p>
+        {isAdmin && (
+          <Link to="/admin">
+            <div style={{
+              display: 'inline-flex', alignItems: 'center', gap: '8px',
+              background: 'var(--amber)', borderRadius: '99px',
+              padding: '10px 22px', cursor: 'pointer',
+            }}>
+              <span style={{ fontSize: '16px' }}>✈</span>
+              <span style={{ fontSize: '14px', fontWeight: '600', color: '#1A0F00', letterSpacing: '0.2px' }}>
+                Plan next trip
+              </span>
+            </div>
+          </Link>
+        )}
+        {!isAdmin && (
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: '8px',
+            background: 'var(--amber-pale)', borderRadius: '99px',
+            padding: '10px 22px',
+            border: '1px solid rgba(200,150,74,0.3)',
+          }}>
+            <span style={{ fontSize: '16px' }}>✈</span>
+            <span style={{ fontSize: '14px', fontWeight: '500', color: 'var(--amber)', letterSpacing: '0.2px' }}>
+              Next trip
+            </span>
+          </div>
+        )}
       </div>
 
       <div style={{ maxWidth: '680px', margin: '0 auto', padding: '40px 24px' }}>
