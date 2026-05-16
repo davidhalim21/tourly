@@ -1,0 +1,97 @@
+export const EVENT_TYPES = {
+  flight: {
+    label: 'Flight',
+    color: '#5B9BD5',
+    bg: 'rgba(91,155,213,0.15)',
+    icon: '✈',
+    fields: [
+      { key: 'airline', label: 'Airline', type: 'text', placeholder: 'e.g. Garuda Indonesia' },
+      { key: 'flightNo', label: 'Flight number', type: 'text', placeholder: 'e.g. GA-401' },
+      { key: 'from', label: 'From', type: 'text', placeholder: 'e.g. Bali (DPS)' },
+      { key: 'to', label: 'To', type: 'text', placeholder: 'e.g. Jakarta (CGK)' },
+      { key: 'departure', label: 'Departure time', type: 'time' },
+      { key: 'arrival', label: 'Arrival time', type: 'time' },
+      { key: 'terminal', label: 'Terminal', type: 'text', placeholder: 'e.g. Terminal 3' },
+      { key: 'confirmation', label: 'Booking reference', type: 'text', placeholder: 'e.g. GA123XY' },
+      { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Baggage allowance, check-in time, etc.' },
+    ],
+  },
+  hotel: {
+    label: 'Hotel',
+    color: '#6BBFB5',
+    bg: 'rgba(107,191,181,0.15)',
+    icon: '🏨',
+    fields: [
+      { key: 'name', label: 'Hotel name', type: 'text', placeholder: 'e.g. Grand Hyatt Jakarta' },
+      { key: 'address', label: 'Address', type: 'text', placeholder: 'Full address' },
+      { key: 'checkIn', label: 'Check-in time', type: 'time' },
+      { key: 'checkOut', label: 'Check-out', type: 'text', placeholder: 'e.g. July 12 at 12:00' },
+      { key: 'confirmation', label: 'Confirmation number', type: 'text', placeholder: 'e.g. HYT-998812' },
+      { key: 'phone', label: 'Hotel phone', type: 'text', placeholder: '+62 ...' },
+      { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Number of rooms, breakfast, etc.' },
+    ],
+  },
+  soundcheck: {
+    label: 'Soundcheck',
+    color: '#C8964A',
+    bg: 'rgba(200,150,74,0.15)',
+    icon: '🎛',
+    fields: [
+      { key: 'venue', label: 'Venue name', type: 'text', placeholder: 'e.g. Istora Senayan' },
+      { key: 'address', label: 'Venue address', type: 'text', placeholder: 'Full address' },
+      { key: 'time', label: 'Soundcheck time', type: 'time' },
+      { key: 'duration', label: 'Duration', type: 'text', placeholder: 'e.g. 2 hours' },
+      { key: 'contact', label: 'Venue contact', type: 'text', placeholder: 'Name and role' },
+      { key: 'phone', label: 'Contact phone', type: 'text', placeholder: '+62 ...' },
+      { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Stage plot, backline, requirements, etc.' },
+    ],
+  },
+  performance: {
+    label: 'Performance',
+    color: '#A67EC8',
+    bg: 'rgba(166,126,200,0.15)',
+    icon: '🎸',
+    fields: [
+      { key: 'venue', label: 'Venue name', type: 'text', placeholder: 'e.g. Istora Senayan' },
+      { key: 'address', label: 'Venue address', type: 'text', placeholder: 'Full address' },
+      { key: 'doorsOpen', label: 'Doors open', type: 'time' },
+      { key: 'stageTime', label: 'Stage time', type: 'time' },
+      { key: 'setLength', label: 'Set length', type: 'text', placeholder: 'e.g. 90 minutes' },
+      { key: 'capacity', label: 'Venue capacity', type: 'text', placeholder: 'e.g. 8,000' },
+      { key: 'promoter', label: 'Promoter', type: 'text', placeholder: 'e.g. Java Musikindo' },
+      { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Meet & greet, guest list, after-party, etc.' },
+    ],
+  },
+  transport: {
+    label: 'Ground transport',
+    color: '#6BB88A',
+    bg: 'rgba(107,184,138,0.15)',
+    icon: '🚐',
+    fields: [
+      { key: 'from', label: 'From', type: 'text', placeholder: 'e.g. Grand Hyatt Jakarta' },
+      { key: 'to', label: 'To', type: 'text', placeholder: 'e.g. Istora Senayan' },
+      { key: 'time', label: 'Departure time', type: 'time' },
+      { key: 'driver', label: 'Driver name', type: 'text', placeholder: 'e.g. Pak Agus' },
+      { key: 'phone', label: 'Driver phone', type: 'text', placeholder: '+62 ...' },
+      { key: 'vehicle', label: 'Vehicle', type: 'text', placeholder: 'e.g. 2x Toyota HiAce (12-seat)' },
+      { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Loading instructions, etc.' },
+    ],
+  },
+  meal: {
+    label: 'Meal / catering',
+    color: '#D47E7E',
+    bg: 'rgba(212,126,126,0.15)',
+    icon: '🍽',
+    fields: [
+      { key: 'name', label: 'Restaurant / location', type: 'text', placeholder: 'e.g. Namaaz Dining' },
+      { key: 'address', label: 'Address', type: 'text', placeholder: 'Full address' },
+      { key: 'time', label: 'Time', type: 'time' },
+      { key: 'reservation', label: 'Reservation details', type: 'text', placeholder: 'Under name, number of guests' },
+      { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Dietary requirements, private room, etc.' },
+    ],
+  },
+}
+
+export function getEventStyle(type) {
+  return EVENT_TYPES[type] || { label: type, color: '#A8B5AE', bg: 'rgba(168,181,174,0.15)', icon: '•' }
+}
